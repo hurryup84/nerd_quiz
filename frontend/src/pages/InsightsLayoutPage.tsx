@@ -1,0 +1,29 @@
+import { Outlet, NavLink } from 'react-router-dom';
+
+export function InsightsLayoutPage() {
+  const navLinkStyle = ({ isActive }: { isActive: boolean }) => ({
+    padding: '0.5rem 1rem',
+    textDecoration: 'none',
+    border: '1px solid var(--border)',
+    background: isActive ? 'var(--primary)' : 'transparent',
+    color: isActive ? 'black' : 'inherit',
+    textTransform: 'uppercase' as const,
+    fontSize: '0.875rem',
+  });
+
+  return (
+    <div className="page">
+      <div className="card" style={{ marginBottom: '1rem' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <NavLink to="/insights/overview" style={navLinkStyle}>
+            Overview
+          </NavLink>
+          <NavLink to="/insights/details" style={navLinkStyle}>
+            User by Category
+          </NavLink>
+        </div>
+      </div>
+      <Outlet />
+    </div>
+  );
+}

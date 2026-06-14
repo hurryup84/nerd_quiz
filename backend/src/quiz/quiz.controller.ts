@@ -61,6 +61,14 @@ export class QuizController {
     return this.quizService.getActivityStats(req.user, teamId);
   }
 
+  @Get('insights-details')
+  getInsightsDetails(
+    @Request() req: { user: { id: number; role: string } },
+    @Query('teamId') teamId?: string,
+  ) {
+    return this.quizService.getUserCategoryStats(req.user, teamId);
+  }
+
   @Get(':id')
   getOne(
     @Param('id', ParseIntPipe) id: number,

@@ -527,4 +527,91 @@ export class QuizService {
       .map(([date, count]) => ({ date, count }))
       .sort((a, b) => a.date.localeCompare(b.date));
   }
+
+  async getUserCategoryStats(user: AuthUser, teamFilter?: string) {
+    const roundWhere = await this.buildRoundFilter(user, teamFilter);
+
+    // Get all finished rounds with answers, including category info
+    const rounds = await this.prisma.quizRound.findMany({
+      where: {
+        ...roundWhere,
+        status: 'FINISHED',
+      },
+      include: {
+        questions: {
+          include: {
+            question: {
+              include: { category: true },
+            },
+          },
+        },
+        answers: {
+          include: {
+            user: { select: { id: true, username: true } },
+            roundQuestion: {
+              include: { question: { include: { category: true } } },
+            },
+          },
+        },
+      },
+    });
+
+    // Build a map of userId -> categoryId -> { correct, incorrect }
+    const userCategoryMap: Record<
+      number,
+      Record<string, { username: string; correct: number; incorrect: number }>
+    > = {};
+
+    rounds.forEach((round) => {
+      round.answers.forEach((answer) => {
+        const userId = answer.userId;
+        const username = answer.user.username;
+        const categoryName = answer.roundQuestion.question.category?.name ?? 'No Category';
+
+        if (!userCategoryMap[userId]) {
+          userCategoryMap[userId] = {};
+        }
+        if (!userCategoryMap[userId][categoryName]) {
+          userCategoryMap[userId][categoryName] = { username, correct: 0, incorrect: 0 };
+        }
+
+        const isCorrect =
+          answer.roundQuestion.question.correctAnswer === answer.selectedAnswer;
+        if (isCorrect) {
+          userCategoryMap[userId][categoryName].correct += 1;
+        } else {
+          userCategoryMap[userId][categoryName].incorrect += 1;
+        }
+      });
+    });
+
+    // Convert to flat array for client consumption
+    const result: Array<{
+      userId: number;
+      username: string;
+      category: string;
+      correct: number;
+      incorrect: number;
+    }> = [];
+
+    Object.entries(userCategoryMap).forEach(([userId, categories]) => {
+      Object.entries(categories).forEach(([category, stats]) => {
+        result.push({
+          userId: Number(userId),
+          username: stats.username,
+          category,
+          correct: stats.correct,
+          incorrect: stats.incorrect,
+        });
+      });
+    });
+
+    // Sort by category, then by username
+    result.sort((a, b) => {
+      if (a.category !== b.category) return a.category.localeCompare(b.category);
+      return a.username.localeCompare(b.username);
+    });
+
+    return result;
+  }
 }

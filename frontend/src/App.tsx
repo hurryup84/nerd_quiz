@@ -21,6 +21,8 @@ import { AboutPage } from './pages/AboutPage';
 import { ImporterPage } from './pages/ImporterPage';
 import { ImporterListPage } from './pages/ImporterListPage';
 import { AdminPage } from './pages/AdminPage';
+import { InsightDetailsPage } from './pages/InsightDetailsPage';
+import { InsightsLayoutPage } from './pages/InsightsLayoutPage';
 import { AdminUsersPage } from './pages/AdminUsersPage';
 import { AdminAppPage } from './pages/AdminAppPage';
 import { QuestionsPage } from './pages/QuestionsPage';
@@ -48,7 +50,11 @@ function App() {
             <Route path="/quiz/start" element={<ProtectedRoute><Layout><StartQuizPage /></Layout></ProtectedRoute>} />
             <Route path="/quiz/:id" element={<ProtectedRoute><Layout><QuizActivePage /></Layout></ProtectedRoute>} />
             <Route path="/history" element={<ProtectedRoute><Layout><HistoryPage /></Layout></ProtectedRoute>} />
-            <Route path="/insights" element={<ProtectedRoute><Layout><InsightsPage /></Layout></ProtectedRoute>} />
+            <Route path="/insights" element={<ProtectedRoute><Layout><InsightsLayoutPage /></Layout></ProtectedRoute>}>
+              <Route index element={<Navigate to="/insights/overview" replace />} />
+              <Route path="overview" element={<InsightsPage />} />
+              <Route path="details" element={<InsightDetailsPage />} />
+            </Route>
             <Route path="/teams" element={<ProtectedRoute><Layout><TeamsPage /></Layout></ProtectedRoute>} />
             <Route path="/settings/password" element={<ProtectedRoute><Layout><ChangePasswordPage /></Layout></ProtectedRoute>} />
             <Route path="/admin" element={<ProtectedRoute adminOnly><Layout><AdminPage /></Layout></ProtectedRoute>}>
