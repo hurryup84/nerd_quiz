@@ -23,7 +23,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         },
       ]),
       ignoreExpiration: false,
-      secretOrKey: jwtSecret ?? 'development-secret-do-not-use-in-production',
+      secretOrKey: jwtSecret ?? 'change-me-in-production',
     });
   }
 
