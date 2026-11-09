@@ -9,3 +9,6 @@ coverage/
 .claude/*
 .vscode/*
 *.csv
+
+# Cloudflare wrangler
+.wrangler/

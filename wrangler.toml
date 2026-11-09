@@ -1,0 +1,21 @@
+# Nerdy Quiz – Website (Ordner ./website) als Cloudflare Worker mit statischen Dateien, ohne eigenen Code.
+# Seiten: / (Startseite mit Link zur Web-App https://nerd-quiz-lemon.vercel.app), /datenschutz, /support
+# (/impressum leitet auf das gemeinsame Impressum unter https://moidev.support-moidev.workers.dev/impressum weiter,
+#  /play und /app auf https://nerd-quiz-lemon.vercel.app, siehe website/_redirects)
+# Adresse nach dem Hochladen: https://nerdyquiz.support-moidev.workers.dev (Worker-Name unten)
+# Die Web-App selbst (frontend/, backend/) wird NICHT hierüber ausgeliefert.
+#
+# Icon: website/icon.svg (groß) und website/favicon.svg (vereinfacht für 16–48 px); daraus erzeugt:
+# website/icon.png, website/favicon.ico sowie frontend/public/favicon.ico, favicon.svg, apple-touch-icon.png.
+#
+# Hochladen, wenn sich etwas an ./website ändert:
+#   npx wrangler login     # einmalig, öffnet den Browser
+#   npx wrangler deploy    # in diesem Ordner (nerd_quiz/) ausführen
+name = "nerdyquiz"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "./website"
+# /datenschutz liefert datenschutz.html aus (Standard), Unbekanntes ergibt eine 404-Seite.
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
