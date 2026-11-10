@@ -10,29 +10,34 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon.png">
   <link rel="stylesheet" href="/site.css">
+  <script src="/lang.js"></script>
   <!-- Website zur Web-App (läuft unter https://nerd-quiz-lemon.vercel.app; sobald nerdyquiz.de mit SSL direkt auf Vercel zeigt, die Links in website/ darauf umstellen), mit Datenschutz und Support; Impressum zentral auf der moidev-Seite. -->
 </head>
 <body>
   <main class="home">
+    <nav class="lang-switch"><a href="?lang=en" hreflang="en" data-switch="en" lang="de">English</a><a href="?lang=de" hreflang="de" data-switch="de" lang="en">Deutsch</a></nav>
     <img src="/icon.png" alt="">
     <h1>Nerdy <span>Quiz</span></h1>
-    <p class="tagline">Eine Frage. Alle antworten. Dann die Auflösung.</p>
-    <p>Jede Runde gibt es eine Multiple-Choice-Frage. Sobald alle geantwortet haben, siehst du, wer richtig lag –
-      und wer knapp daneben. Für Freunde, Kollegen und Teams, direkt im Browser.<br>
+    <p class="tagline"><span lang="de">Eine Frage. Alle antworten. Dann die Auflösung.</span><br class="both-langs"><span lang="en">One question. Everyone answers. Then the reveal.</span></p>
+    <p><span lang="de">Jede Runde gibt es eine Multiple-Choice-Frage. Sobald alle geantwortet haben, siehst du, wer richtig lag –
+      und wer knapp daneben. Für Freunde, Kollegen und Teams, direkt im Browser.</span><br class="both-langs">
       <span lang="en">One multiple-choice question per round. Once everyone has answered, the result is revealed –
         who got it right and who didn't. For friends, colleagues and teams, right in your browser.</span></p>
     <ul class="points">
-      <li>Verlauf und Statistiken, auch pro Kategorie <span lang="en">History and stats, also per category</span></li>
-      <li>Teams gründen und Kollegen einladen <span lang="en">Create teams and invite your colleagues</span></li>
-      <li>Eigene Fragen einreichen <span lang="en">Submit your own questions</span></li>
+      <li lang="de">Verlauf und Statistiken, auch pro Kategorie</li>
+      <li lang="de">Teams gründen und Kollegen einladen</li>
+      <li lang="de">Eigene Fragen einreichen</li>
+      <li lang="en">History and stats, also per category</li>
+      <li lang="en">Create teams and invite your colleagues</li>
+      <li lang="en">Submit your own questions</li>
     </ul>
     <div class="stores">
-      <a href="https://nerd-quiz-lemon.vercel.app">&gt; Jetzt spielen<small>Play now</small></a>
+      <a href="https://nerd-quiz-lemon.vercel.app">&gt; <span lang="de">Jetzt spielen</span><span class="both-langs"> / </span><span lang="en">Play now</span></a>
     </div>
     <footer>
-      <a href="/datenschutz">Datenschutz</a>
+      <a href="/datenschutz"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a>
       <a href="/support">Support</a>
-      <a href="https://moidev.support-moidev.workers.dev/impressum">Impressum</a>
+      <a href="https://moidev.support-moidev.workers.dev/impressum"><span lang="de">Impressum</span><span lang="en">Legal notice</span></a>
       <a href="https://moidev.support-moidev.workers.dev/">moidev</a>
     </footer>
   </main>

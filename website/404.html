@@ -7,17 +7,19 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/site.css">
+  <script src="/lang.js"></script>
 </head>
 <body>
   <main class="home">
+    <nav class="lang-switch"><a href="?lang=en" hreflang="en" data-switch="en" lang="de">English</a><a href="?lang=de" hreflang="de" data-switch="de" lang="en">Deutsch</a></nav>
     <img src="/icon.png" alt="">
     <h1>404</h1>
-    <p>Diese Seite gibt es nicht.<br><span lang="en">This page doesn't exist.</span></p>
+    <p><span lang="de">Diese Seite gibt es nicht.</span><br class="both-langs"><span lang="en">This page doesn't exist.</span></p>
     <footer>
-      <a href="/">Startseite</a>
-      <a href="/datenschutz">Datenschutz</a>
+      <a href="/"><span lang="de">Startseite</span><span lang="en">Home</span></a>
+      <a href="/datenschutz"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a>
       <a href="/support">Support</a>
-      <a href="https://moidev.support-moidev.workers.dev/impressum">Impressum</a>
+      <a href="https://moidev.support-moidev.workers.dev/impressum"><span lang="de">Impressum</span><span lang="en">Legal notice</span></a>
       <a href="https://moidev.support-moidev.workers.dev/">moidev</a>
     </footer>
   </main>

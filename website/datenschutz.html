@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Datenschutz – Nerdy Quiz</title>
+  <title>Datenschutz / Privacy – Nerdy Quiz</title>
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/site.css">
+  <script src="/lang.js"></script>
   <!--
     Hosting: Frontend auf Vercel (nerd-quiz-lemon.vercel.app), Backend auf Render und Datenbank auf Turso laut README – bei anderem Hosting anpassen.
     Kommt die Passwort-Wiederherstellung per E-Mail (docs/password-recovery-plan.md), ergänzen:
@@ -15,9 +16,11 @@
 </head>
 <body>
   <main>
+    <nav class="lang-switch"><a href="?lang=en" hreflang="en" data-switch="en" lang="de">English</a><a href="?lang=de" hreflang="de" data-switch="de" lang="en">Deutsch</a></nav>
     <a class="back" href="/">← Nerdy Quiz</a>
+    <div lang="de">
     <h1>Datenschutzerklärung</h1>
-    <p class="meta">Stand: 9. November 2026 · <a href="#en">English version below</a></p>
+    <p class="meta">Stand: 9. November 2026<span class="both-langs"> · <a href="#en" lang="en">English version below</a></span></p>
 
     <p>Diese Erklärung gilt für die Web-App Nerdy Quiz unter <a href="https://nerd-quiz-lemon.vercel.app">nerd-quiz-lemon.vercel.app</a> und für
       diese Website. Kurz gesagt: <strong>Es werden nur die Daten gespeichert, die für dein Konto und das Quiz nötig
@@ -88,6 +91,8 @@
     <p>Ändert sich die App (z. B. durch neue Funktionen), wird diese Erklärung angepasst. Es gilt die hier
       veröffentlichte Fassung.</p>
 
+    </div>
+
     <div class="lang" id="en" lang="en">
       <h1>Privacy Policy</h1>
       <p class="meta">Effective date: 9 November 2026</p>
@@ -121,9 +126,9 @@
     </div>
 
     <footer>
-      <a href="/datenschutz">Datenschutz</a>
+      <a href="/datenschutz"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a>
       <a href="/support">Support</a>
-      <a href="https://moidev.support-moidev.workers.dev/impressum">Impressum</a>
+      <a href="https://moidev.support-moidev.workers.dev/impressum"><span lang="de">Impressum</span><span lang="en">Legal notice</span></a>
       <a href="https://moidev.support-moidev.workers.dev/">moidev</a>
     </footer>
   </main>
